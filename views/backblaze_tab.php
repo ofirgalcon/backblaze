@@ -9,7 +9,13 @@
         <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
     </a>
 </div>
-<h2><?= module_icon_html('mr-backblaze-icon', '/local/backblaze_logo_sq.svg') ?> <span data-i18n="backblaze.title"></span></h2>
+<h2><?php
+$backblaze_mask = '/local/backblaze_logo_sq.svg';
+$backblaze_svg = (defined('PUBLIC_ROOT') ? PUBLIC_ROOT : '') . ltrim($backblaze_mask, '/');
+if (function_exists('module_icon_html') && $backblaze_svg !== '' && is_readable($backblaze_svg)) {
+    echo module_icon_html('mr-backblaze-icon', $backblaze_mask) . ' ';
+}
+?><span data-i18n="backblaze.title"></span></h2>
 
 <table id="backblaze-tab-table" style="max-width:475px;"><tbody></tbody></table>
 
